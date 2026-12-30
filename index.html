@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>For Shorouk ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+/* ===== Colors ===== */
+:root {
+  --black: #080305;
+  --burgundy: #4a0b1f;
+  --red: #9d1735;
+  --pink: #f4b6c2;
+  --text: #fbeef0;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  background: radial-gradient(ellipse at top, var(--burgundy), var(--black) 60%) fixed var(--black);
+  color: var(--text);
+  font: 1.15rem/1.9 'Amiri', serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+h1, .en { font-family: 'Cormorant Garamond', serif; }
+h1, h2, h3, h4 { color: var(--pink); line-height: 1.4; text-shadow: 0 0 24px var(--red); }
+h1 { font-size: clamp(2rem, 8vw, 4rem); }
+h2 { font-size: clamp(2rem, 7vw, 3.5rem); }
+h3 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+section { max-width: 900px; margin: auto; padding: 3.5rem 1.2rem; }
+
+/* ===== Buttons and input ===== */
+button, input {
+  font: inherit;
+  border-radius: 50px;
+  border: 1px solid var(--pink);
+  padding: .5rem 1.4rem;
+  color: var(--text);
+}
+input { background: #0006; text-align: center; width: min(280px, 90vw); }
+button { background: linear-gradient(135deg, var(--red), var(--burgundy)); cursor: pointer; transition: .3s; }
+button:hover:not(:disabled) { box-shadow: 0 0 22px var(--red); transform: translateY(-2px); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+/* ===== Opening screen ===== */
+#gate {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+.en { font-style: italic; font-size: 1.4rem; }
+#gateForm { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+#error { color: var(--pink); min-height: 2em; }
+.shake { animation: shake .4s; }
+.seal {
+  width: 90px; height: 90px; margin: auto;
+  display: grid; place-items: center;
+  font-size: 2.5rem; color: var(--pink);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--red), var(--burgundy));
+  animation: beat 1.6s infinite;
+}
+
+/* ===== Hero and countdown ===== */
+#site { animation: fade 1.2s; padding-bottom: 7rem; }
+.hero { padding: 5rem 1rem 2rem; }
+#countdown { display: flex; justify-content: center; gap: .6rem; margin: 2rem 0; }
+#countdown div { min-width: 70px; border-bottom: 2px solid var(--red); }
+#countdown b { display: block; font-size: 2.2rem; color: var(--pink); }
+#newYear { font-size: 1.6rem; margin: 2rem 0; }
+
+/* ===== Photos and videos ===== */
+.gallery, .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+figure {
+  border: 1px solid var(--red);
+  border-radius: 140px 140px 12px 12px; /* arch frame */
+  overflow: hidden;
+  cursor: pointer;
+}
+figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: .6s; }
+figure:hover img { transform: scale(1.06); }
+figcaption { padding: .4rem; }
+.videos { margin-top: 2rem; }
+video { width: 100%; max-height: 70vh; background: #000; border: 1px solid var(--red); border-radius: 12px; }
+
+/* ===== Letters ===== */
+.letters article {
+  background: linear-gradient(160deg, #4a0b1faa, #0008);
+  border: 1px solid #f4b6c244;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: right;
+}
+.letters .big { border-color: var(--pink); box-shadow: 0 0 40px #9d173577; font-size: 1.3rem; }
+
+/* ===== Timeline ===== */
+.timeline { list-style: none; text-align: right; border-right: 2px solid var(--red); }
+.timeline li { position: relative; padding: 0 1.5rem 2rem 0; }
+.timeline li::before { content: '❤'; position: absolute; right: -10px; color: var(--pink); }
+.timeline b { color: var(--pink); font-size: 1.4rem; }
+footer { padding: 3rem 1.2rem; font-size: 1.5rem; }
+
+/* ===== Music player ===== */
+.player {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+  padding: .7rem .7rem calc(.7rem + env(safe-area-inset-bottom));
+  background: #080305ee;
+  direction: ltr;
+}
+#musicStatus { width: 100%; font-size: .9rem; }
+
+/* ===== Photo viewer ===== */
+#lightbox { position: fixed; inset: 0; z-index: 20; background: #000e; display: grid; place-items: center; }
+#lightbox img { max-width: 94vw; max-height: 85vh; }
+#lightbox button { position: absolute; top: 1rem; right: 1rem; }
+
+/* ===== Floating hearts and animations ===== */
+#hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+#hearts span { position: absolute; bottom: -40px; opacity: .55; animation: rise linear forwards; }
+@keyframes rise { to { transform: translateY(-110vh) rotate(40deg); opacity: 0; } }
+@keyframes beat { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px var(--red); } 50% { transform: scale(1.1); box-shadow: 0 0 55px var(--red); } }
+@keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 500px) { .videos { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } #hearts { display: none; } }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts are added here by script.js -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- 1) Opening screen -->
+  <section id="gate" dir="ltr">
+    <div class="seal">❤</div>
+    <h1>Happy New Year, Shorouk ❤️</h1>
+    <p class="en">A new year, and my heart still chooses you.</p>
+    <form id="gateForm">
+      <input id="password" type="password" inputmode="numeric" placeholder="Password" aria-label="Password" autocomplete="off" required>
+      <button type="submit">Open my heart</button>
+    </form>
+    <p id="error" dir="rtl" role="alert"></p>
+  </section>
+
+  <!-- 2) The website (hidden until the password is correct) -->
+  <main id="site" hidden>
+    <header class="hero">
+      <h2>كل سنة وانتي حبيبتي يا شروق</h2>
+      <p>سنة جديدة، ولسه قلبي بيختارك انتي.</p>
+      <div id="countdown" dir="ltr">
+        <div><b id="days">0</b><span>يوم</span></div>
+        <div><b id="hours">0</b><span>ساعة</span></div>
+        <div><b id="minutes">0</b><span>دقيقة</span></div>
+        <div><b id="seconds">0</b><span>ثانية</span></div>
+      </div>
+      <p id="newYear" hidden>✨ سنة سعيدة يا أحلى حاجة في حياتي ✨</p>
+      <button id="celebrate" type="button">احتفلي معايا 🎆</button>
+    </header>
+
+    <section>
+      <h3>ذكرياتنا</h3>
+      <!-- Photos: put photo1.jpg ... photo4.jpg next to index.html -->
+      <div class="gallery">
+        <figure><img src="images/photo1.jpeg" alt="عيونك"><figcaption>عيونك تحفه بجد</figcaption></figure>
+        <figure><img src="images/photo2.jpeg" alt="بندقتي الصغننه"><figcaption>اجمل بنوته صغننه شوفتها ف حياتي والله</figcaption></figure>
+        <figure><img src="images/photo3.jpeg" alt="بحبك يشوشو"><figcaption>مبقدرش اقاوم نظره عيونك دي بجد</figcaption></figure>
+        <figure><img src="images/photo4.jpeg" alt=" اجمل بندقه ف الدنيا"><figcaption>بحبك بطريقه متتوصفش والله 
+
+        </figcaption></figure>
+      </div>
+      <!-- Videos: put video1.mp4 and video2.mp4 next to index.html -->
+      <div class="videos">
+        <video controls playsinline preload="metadata" src="images/vedio1.mp4"></video>
+        <video controls playsinline preload="metadata" src="images/vedio2.mp4"></video>
+      </div>
+    </section>
+
+    <section class="letters">
+      <h3>جوابات من قلبي</h3>
+      <article>
+        <h4>ليه انتي؟</h4>
+        <p>عشان عمري م حسيت اني كويس غير وانا معاكي وجنبك انتي كل حاجه ليا انتي الي بتقوميني من كل حاجه وبقوم علشانك والله<p></p>
+      </article>
+      <article>
+        <h4>لما توحشيني</h4>
+        <p>بلاقي نفسي بفتكر كل حاجه بينا كلامنا هزارنا ضحكنا زعلنا وكل حاجه والله كل حاجه بنسبالي ذكراه جميله اوي يشوشووالله انا بحبك اوي بحد<p></p>
+      </article>
+      <article class="big">
+        <h4>جواب السنة الجديدة 💌</h4>
+        <p>يا شروق،</p>
+        <p>سنة بتخلص وسنة بتبدأ، وأنا مش عايز أعدّ اللي فات غير بالحاجات الحلوة اللي انتي فيها. انتي مش مجرد حد بحبه، انتي الأمان والونس والفرحة اللي بستناها.</p>
+        <p>نفسي السنة الجاية نعمل ذكريات أكتر: خروجات نتوه فيها، وصور نضحك عليها بعدين، وأيام عادية تبقى مميزة عشان احنا سوا. ولو جت أيام صعبة، هتلاقيني جنبك.</p>
+        <p>كل سنة وانتي معايا، وكل سنة وأنا بختارك من الأول.</p>
+      </article>
+    </section>
+
+    <section>
+      <h3>حكايتنا</h3>
+      <!-- Edit these with your real dates and memories -->
+      <ol class="timeline">
+        <li><b>أول مرة</b><p>اليوم اللي دخلتي فيه حياتي، ومن ساعتها وهي أحلى.</p></li>
+        <li><b>أول ضحكة سوا</b><p>ساعتها عرفت إني عايز أسمعها على طول.</p></li>
+        <li><b>لما اتأكدت</b><p>إنك مش مرحلة، انتي الحكاية كلها.</p></li>
+        <li><b>٢٠٢٧</b><p>صفحة جديدة هنكتبها مع بعض.</p></li>
+      </ol>
+    </section>
+
+    <footer>
+      <div class="seal">❤</div>
+      <p>آخر كلمة: أنا بحبك يا شروق، النهارده وبكرة وكل سنة جاية.</p>
+    </footer>
+
+    <!-- 3) Music player: put song.mp3 next to index.html -->
+    <div class="player">
+      <audio id="song" src="audio/song.mp3" loop preload="none"></audio>
+      <button id="play" type="button">▶ Play</button>
+      <button id="pause" type="button" disabled>⏸ Pause</button>
+      <span id="musicStatus" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <!-- Full-screen photo viewer -->
+  <div id="lightbox" hidden>
+    <img alt="">
+    <button type="button" aria-label="اقفل">✕</button>
+  </div>
+
+  <script>
+// Shortcut to find an element
+const $ = (selector) => document.querySelector(selector);
+const PASSWORD = '1422023';
+
+// ===== Password =====
+$('#gateForm').addEventListener('submit', (event) => {
+  event.preventDefault(); // stop the page from reloading
+  // Convert Arabic digits (١٢٣) to English digits (123)
+  const value = $('#password').value.trim()
+    .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+
+  if (value === PASSWORD) {
+    $('#gate').hidden = true;
+    $('#site').hidden = false;
+    window.scrollTo(0, 0);
+    burst(40);
+  } else {
+    $('#error').textContent = 'لأ يا قلبي، مش دي 🥺 جرّبي تاني، قلبي مستنيكي.';
+    const form = $('#gateForm');
+    form.classList.remove('shake');
+    void form.offsetWidth; // restart the animation
+    form.classList.add('shake');
+  }
+});
+
+// ===== Floating hearts =====
+function addHeart() {
+  const heart = document.createElement('span');
+  heart.textContent = ['❤', '♡', '💗'][Math.floor(Math.random() * 3)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.fontSize = 12 + Math.random() * 22 + 'px';
+  heart.style.color = '#f4b6c2';
+  heart.style.animationDuration = 5 + Math.random() * 6 + 's';
+  $('#hearts').appendChild(heart);
+  setTimeout(() => heart.remove(), 11000);
+}
+function burst(count) {
+  for (let i = 0; i < count; i++) setTimeout(addHeart, i * 60);
+}
+setInterval(addHeart, 900);
+$('#celebrate').addEventListener('click', () => burst(60));
+
+// ===== Countdown to 1 January 2027 =====
+const target = new Date(2027, 0, 1).getTime(); // month 0 = January
+function updateCountdown() {
+  const left = target - Date.now();
+  if (left <= 0) {
+    $('#countdown').hidden = true;
+    $('#newYear').hidden = false;
+    return;
+  }
+  const s = Math.floor(left / 1000);
+  $('#days').textContent = Math.floor(s / 86400);
+  $('#hours').textContent = Math.floor(s / 3600) % 24;
+  $('#minutes').textContent = Math.floor(s / 60) % 60;
+  $('#seconds').textContent = s % 60;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== Music (starts only when Play is pressed) =====
+const song = $('#song');
+$('#play').addEventListener('click', () => {
+  song.play().catch(() => {
+    $('#musicStatus').textContent = 'ملف song.mp3 مش موجود أو مش شغال';
+  });
+});
+$('#pause').addEventListener('click', () => song.pause());
+song.addEventListener('play', () => {
+  $('#play').disabled = true;
+  $('#pause').disabled = false;
+  $('#musicStatus').textContent = '';
+});
+song.addEventListener('pause', () => {
+  $('#play').disabled = false;
+  $('#pause').disabled = true;
+});
+
+// ===== Videos: pause the music and the other video =====
+const videos = document.querySelectorAll('video');
+videos.forEach((video) => {
+  video.addEventListener('play', () => {
+    song.pause();
+    videos.forEach((other) => { if (other !== video) other.pause(); });
+  });
+});
+
+// ===== Photo viewer =====
+document.querySelectorAll('.gallery img').forEach((img) => {
+  img.addEventListener('click', () => {
+    $('#lightbox img').src = img.src;
+    $('#lightbox').hidden = false;
+  });
+});
+$('#lightbox').addEventListener('click', () => { $('#lightbox').hidden = true; });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') $('#lightbox').hidden = true;
+});
+  </script>
+</body>
+</html>
